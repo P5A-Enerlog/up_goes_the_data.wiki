@@ -13,7 +13,7 @@ The tiny house contains 8 sensors, which are taking 12 measurements. Each measur
 | Thermocouple 1 | upper surface temperature | °C | 61 |  
 | Thermocouple 2 | lower surface temperature | °C | 62 |  
 | Pyranometer | irradiance | W/M² | 52 |  
-| Anemometer | outside wind speed | m/s | 53 | 
+| Anemometer | outside wind speed | km/h | 53 | 
 
 The following diagram shows their locations on the prototype.  
 ![](https://github.com/P5A-Enerlog/up_goes_the_data/blob/main/images/tiny-house-open-sensors-numbered.svg)
@@ -67,8 +67,16 @@ The 0.4 is coming from the datasheet (1/sensitivity) but may have to be adapted 
 A strange observation is that during night the sensor is giving values around 600 W.m⁻²
 
 ## Anemometer
-![](https://github.com/P5A-Enerlog/up_goes_the_data/blob/main/images/circuits/anemometer.svg)
+An anemometer is actually equivalent to a switch that is activated at every revolution, and the ESP32 will count the occurences of activations over a certain time (we defined it to 10 seconds to have a smoothed average).  According to the datasheet, one turn per second equals a wind speed of 2.4 km/h, so the wind speed is obtained with:  
+
+$$ 2.4 \times \frac{count}{record time} $$
+
+[This blog explains it well](https://www.aeq-web.com/arduino-anemometer-wind-sensor/?lang=en), they use 5 V but this signal is then sent to the Arduino board, we noticed that in our case 3.3 V is better and works fine (otherwise the board is receiving 5 V and can be damaged).
+
+![](https://github.com/P5A-Enerlog/up_goes_the_data/blob/main/images/circuits/anemometer.svg)  
+The two wires from the anemometer can be inverted, that is why there is no distinction on the diagram.  
 
 ## Fan
+The 12 V computer fan used can be replaced by any other fan, as long as the power supply is adapted. An analog output from the ESP32 is controlling how much voltage is granted to the fan and so the resulting wind speed.  
 ![](https://github.com/P5A-Enerlog/up_goes_the_data/blob/main/images/circuits/fan.svg)
 
