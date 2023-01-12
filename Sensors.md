@@ -66,6 +66,9 @@ The 0.4 is coming from the datasheet (1/sensitivity) but may have to be adapted 
 
 A strange observation is that during night the sensor is giving values around 600 W.m⁻²
 
+> WiFi needs to be turned off when sensing with an analog pin due to the ESP32 ADC
+
+
 ## Anemometer
 An anemometer is actually equivalent to a switch that is activated at every revolution, and the ESP32 will count the occurences of activations over a certain time (we defined it to 10 seconds to have a smoothed average).  According to the datasheet, one turn per second equals a wind speed of 2.4 km/h, so the wind speed is obtained with:  
 
